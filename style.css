@@ -1,0 +1,52 @@
+.main {
+    background-color: #0a0a0a;
+}
+
+.block-container {
+    max-width: 1200px;
+    padding-top: 2rem;
+}
+
+h1,h2,h3,h4 {
+    color: white;
+}
+
+p {
+    color: #9ca3af;
+}
+
+/* Hero */
+
+.hero-title {
+    text-align: center;
+    font-size: 4rem;
+    font-weight: 700;
+    color: #1D1D1F;
+}
+
+.hero-subtitle {
+    text-align: center;
+    font-size: 1.4rem;
+    color: #6E6E73;
+    margin-bottom: 3rem;
+}
+
+/* Cards */
+
+.metric-card {
+    background: white;
+    border: 1px solid #E5E5E7;
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,.04);
+}
+
+/* Sections */
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-top: 3rem;
+    margin-bottom: 1rem;
+}
