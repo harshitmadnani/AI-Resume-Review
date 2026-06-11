@@ -58,17 +58,69 @@ if uploaded_file:
 
         with st.spinner("AI agents are analyzing your resume..."):
 
-            result = graph.invoke(
-                {
-                    "pdf_path": pdf_path,
-                    "resume_text": "",
-                    "cleaned_resume_text": "",
-                    "analysis": "",
-                    "ats_report": "",
-                    "interview_questions": "",
-                    "final_report": ""
-                }
-            )
+            try:
+
+                result = graph.invoke(
+                    {
+                        "pdf_path": pdf_path,
+                        "resume_text": "",
+                        "cleaned_resume_text": "",
+                        "analysis": "",
+                        "ats_report": "",
+                        "interview_questions": "",
+                        "final_report": "",
+                        "pii_report": ""
+                    }
+                )
+
+            except ValueError as e:
+
+                error_msg = str(e)
+
+                if "No meaningful text extracted" in error_msg:
+
+                    st.error(
+                        """
+                        📄 No readable text found in the PDF.
+
+                        Possible reasons:
+                        • Scanned PDF
+                        • Empty PDF
+                        • Image-based resume
+
+                        Please upload a text-based PDF.
+                        """
+                    )
+
+                elif "Prompt Injection" in error_msg:
+
+                    st.warning(
+                        """
+                        🛡️ Security validation failed.
+
+                        Suspicious instructions were detected in the uploaded document.
+                        """
+                    )
+
+                else:
+
+                    st.error(f"❌ {error_msg}")
+
+                st.stop()
+
+            except Exception as e:
+
+                print("UNEXPECTED ERROR:", e)
+
+                st.error(
+                    """
+                    ⚠️ Something went wrong while analyzing the resume.
+
+                    Please try again with another PDF.
+                    """
+                )
+
+                st.stop()
 
         st.success("Analysis Complete!")
 
@@ -119,7 +171,6 @@ if uploaded_file:
         for keyword in ats["missing_keywords"]:
             st.markdown(f"• {keyword}")
 
-        # Download Report
         st.download_button(
             "📥 Download Full Report",
             result["final_report"],

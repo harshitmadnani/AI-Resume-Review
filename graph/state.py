@@ -6,8 +6,8 @@ from typing_extensions import TypedDict
 # Do Work
 # ↓
 # Update State
-
 class ResumeState(TypedDict):
+
     pdf_path: str
 
     resume_text: str
@@ -21,3 +21,5 @@ class ResumeState(TypedDict):
     interview_questions: str
 
     final_report: str
+
+    pii_report: str

@@ -2,6 +2,7 @@ from dotenv import load_dotenv
 from graph import state
 from graph.state import ResumeState
 from langchain_openai import ChatOpenAI
+import os
 
 load_dotenv()
 
@@ -11,7 +12,8 @@ llm = ChatOpenAI(
 )
 
 def analyzer_agent(state: ResumeState):
-    print("\n===== CURRENT STATE =====")
+
+   
     print(state)
     resume = state["cleaned_resume_text"]
     prompt = f"""
@@ -49,8 +51,14 @@ def analyzer_agent(state: ResumeState):
 
     {resume}
     """
+    print("\n===== LANGSMITH CHECK =====")
+    print("TRACING:", os.getenv("LANGCHAIN_TRACING_V2"))
+    print("PROJECT:", os.getenv("LANGCHAIN_PROJECT"))
+    print("API KEY EXISTS:", bool(os.getenv("LANGCHAIN_API_KEY")))
+    print("\n===== CURRENT STATE =====")
 
     response = llm.invoke(prompt)
+    print("LLM CALL COMPLETED")
 
     return {
         "analysis": response.content

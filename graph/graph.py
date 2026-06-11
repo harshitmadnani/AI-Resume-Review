@@ -9,6 +9,7 @@ from agents.analyzer_agent import analyzer_agent
 from agents.ats_agent import ats_agent
 from agents.interview_agent import interview_agent
 from agents.report_agent import report_agent
+from agents.guardrail_agent import guardrail_agent
 
 
 builder = StateGraph(ResumeState)
@@ -20,6 +21,11 @@ builder = StateGraph(ResumeState)
 builder.add_node(
     "parser",
     parser_agent
+)
+
+builder.add_node(
+    "guardrail",
+    guardrail_agent
 )
 
 builder.add_node(
@@ -58,10 +64,15 @@ builder.add_edge(
 
 builder.add_edge(
     "parser",
-    "cleaner"
+    "guardrail"
 )
 
 # Parallel Execution (Fan-Out)
+
+builder.add_edge(
+    "guardrail",
+    "cleaner"
+)
 
 builder.add_edge(
     "cleaner",
@@ -72,7 +83,6 @@ builder.add_edge(
     "cleaner",
     "ats"
 )
-
 builder.add_edge(
     "cleaner",
     "interview"
