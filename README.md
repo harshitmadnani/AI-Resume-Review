@@ -55,6 +55,9 @@ Generates personalized interview questions based on:
 Combines all AI insights into a final professional report.
 
 ---
+<img width="1911" height="1032" alt="image" src="https://github.com/user-attachments/assets/79b965fb-3aeb-40a8-8cd7-6e7696eb5b10" />
+<img width="1918" height="1007" alt="image" src="https://github.com/user-attachments/assets/2e66ea2d-5bce-4e35-82b1-7d7dbe0888fb" />
+
 
 ## 🏗️ Architecture
 
